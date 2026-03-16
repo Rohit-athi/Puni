@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 20th Birthday, Puni! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a14;
+      --gold: #f5c842;
+      --orange: #ff6b35;
+      --pink: #ff3fa4;
+      --purple: #9b5de5;
+      --white: #fff8f0;
+      --card-bg: #13131f;
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── Confetti Canvas ── */
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(245,200,66,.25);
+      border-radius: 28px;
+      padding: 52px 44px 44px;
+      max-width: 480px;
+      width: 92vw;
+      text-align: center;
+      box-shadow:
+        0 0 60px rgba(155,93,229,.15),
+        0 0 120px rgba(245,200,66,.07),
+        inset 0 1px 0 rgba(255,255,255,.06);
+      animation: cardIn .9s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity:0; transform: translateY(40px) scale(.95); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Badge ── */
+    .badge {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 50px;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(255,63,164,.4);
+    }
+
+    /* ── Cake ── */
+    .cake {
+      font-size: 5rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* ── Heading ── */
+    .title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.6rem;
+      line-height: 1.15;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 55%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .name {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Age pill ── */
+    .age-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px auto 0;
+      border: 1.5px solid var(--gold);
+      border-radius: 50px;
+      padding: 8px 22px;
+      color: var(--gold);
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    .age-pill .num {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      border-radius: 4px;
+      margin: 24px auto;
+    }
+
+    /* ── Message ── */
+    .message {
+      color: rgba(255,248,240,.75);
+      font-size: 1rem;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .message strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* ── Emoji row ── */
+    .emojis {
+      margin-top: 28px;
+      font-size: 1.6rem;
+      letter-spacing: .3em;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform: scale(1); }
+      50%      { opacity:.8; transform: scale(1.06); }
+    }
+
+    /* ── Footer tag ── */
+    .footer {
+      margin-top: 32px;
+      font-size: .72rem;
+      color: rgba(255,248,240,.3);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Stars ── */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      animation: twinkle var(--d) var(--delay) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:0; transform: scale(0.5); }
+      50%      { opacity: var(--op); transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<div class="card">
+  <span class="badge">✨ A Special Day ✨</span>
+  <span class="cake">🎂</span>
+  <h1 class="title">Happy Birthday</h1>
+  <div class="name">Puni!</div>
+
+  <div class="age-pill">
+    <span>You're turning</span>
+    <span class="num">20</span>
+    <span>🎉</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="message">
+    Welcome to your <strong>twenties</strong>, Punith! 🥳<br/>
+    A decade full of <strong>adventures, milestones,</strong><br/>
+    and memories waiting to be made.<br/><br/>
+    May every single day of your <strong>20th year</strong><br/>
+    be brighter than the last. You deserve<br/>
+    all the happiness in the world! 🌟
+  </p>
+
+  <div class="emojis">🎁 🎊 🥂 🎈 🪄</div>
+
+  <p class="footer">With love &amp; warmest wishes 💛</p>
+</div>
+
+<script>
+  /* ── Stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;
+      --delay:${Math.random()*5}s;
+      --op:${0.3+Math.random()*0.7};
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Confetti ── */
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const COLORS = ['#f5c842','#ff6b35','#ff3fa4','#9b5de5','#00f5d4','#ffffff'];
+  const pieces = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 7 + 3,
+    d: Math.random() * 120 + 40,
+    color: COLORS[Math.floor(Math.random()*COLORS.length)],
+    tilt: Math.random() * 10 - 10,
+    tiltSpeed: Math.random() * 0.07 + 0.02,
+    angle: 0,
+    speed: Math.random() * 1.5 + 0.5,
+    shape: Math.random() > .5 ? 'circle' : 'rect',
+  }));
+
+  let angle = 0;
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    angle += 0.01;
+    pieces.forEach(p => {
+      p.y += p.speed + Math.cos(angle + p.d) * 0.4;
+      p.x += Math.sin(angle) * 0.7;
+      p.angle += p.tiltSpeed;
+      if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.85;
+      if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r);
+      }
+      ctx.restore();
+    });
+    requestAnimationFrame(drawConfetti);
+  }
+  drawConfetti();
+</script>
+</body>
+</html>
